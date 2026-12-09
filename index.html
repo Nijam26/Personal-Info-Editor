@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Personal Info Editor</title>
+<meta name="description" content="A local-first personal record. Store your details once, copy any field, and export a bio-data, CV or information sheet. Nothing leaves your computer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d4f45'/%3E%3Crect x='8' y='6' width='16' height='20' rx='1.5' fill='%23fbf9f3'/%3E%3Cpath d='M12 12h8M12 17h8M12 22h5' stroke='%230d4f45' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/print.css">
+</head>
+<body>
+
+<svg class="icon-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-record" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" rx="1"/><path d="M5.6 5.4h4.8M5.6 8h4.8M5.6 10.6h3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.4" y="5.4" width="8.2" height="9.2" rx="1.1"/><path d="M10.6 5.4V3.6a1.1 1.1 0 0 0-1.1-1.1H3.6a1.1 1.1 0 0 0-1.1 1.1v7.8a1.1 1.1 0 0 0 1.1 1.1h1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M2.8 8.4 6.3 11.9 13.2 4.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 2.8v10.4M2.8 8h10.4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.6 4.2h10.8M6.4 4.2V2.9h3.2v1.3M4.3 4.2l.6 9h6.2l.6-9M6.6 6.8v3.9M9.4 6.8v3.9"/></symbol>
+  <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 12.6V3.4M3.8 7.6 8 3.4l4.2 4.2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 3.4v9.2M3.8 8.4 8 12.6l4.2-4.2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.6v7.6M4.4 6.8 8 10.4l3.6-3.6M2.8 13.4h10.4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 16 16"><path d="M8 10.4V2.8M4.4 6.4 8 2.8l3.6 3.6M2.8 13.4h10.4"/></symbol>
+  <symbol id="i-crop" viewBox="0 0 16 16"><path d="M4.4 1.8v9.4h9.4M1.8 4.4h9.4v9.4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="M3.2 3.2l9.6 9.6M12.8 3.2l-9.6 9.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.4"/><path d="M10.2 10.2 14 14"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 16 16"><path d="M4.2 6.2V2.6h7.6v3.6M4.2 11.4H2.6V6.2h10.8v5.2h-1.6M4.2 9.2h7.6v4.2H4.2z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 16 16"><rect x="2.2" y="3" width="11.6" height="10" rx="1"/><circle cx="5.6" cy="6.4" r="1.1"/><path d="m3 12 3.4-3.4 2.6 2.6 1.8-1.8 2 2"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.6v3.2h-3.2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.4v1.6M8 13v1.6M1.4 8h1.6M13 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 16 16"><path d="M8 2.2a5.8 5.8 0 1 0 0 11.6h1.1a1.5 1.5 0 0 0 1.5-1.5v-.4c0-.8.6-1.4 1.4-1.4h.4a1.5 1.5 0 0 0 1.5-1.5A5.8 5.8 0 0 0 8 2.2Z"/><circle class="dot" cx="5.3" cy="6.1" r=".8"/><circle class="dot" cx="8.4" cy="5.1" r=".8"/><circle class="dot" cx="10.6" cy="7.2" r=".8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.8"/><path d="M8 7.2v3.6M8 5.2v.2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 16 16"><path d="M4 2.2h5l3 3v8.6H4z"/><path d="M9 2.2v3h3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 16 16"><path d="m6.2 3.8 4.2 4.2-4.2 4.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 16 16"><path d="M8 2.2 3.4 4v4c0 2.7 1.9 4.6 4.6 5.8 2.7-1.2 4.6-3.1 4.6-5.8V4z"/><path d="m5.9 7.9 1.5 1.4 2.8-2.8"/></symbol>
+</svg>
+
+<header class="topbar">
+  <button class="brand" id="brand" type="button" aria-label="Back to the top of the record">
+    <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-record"></use></svg></span>
+    <span class="brand-text">
+      <strong>Personal Info Editor</strong>
+    </span>
+  </button>
+
+  <div class="searchbox" role="search">
+    <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+    <input id="search" type="search" placeholder="Find a field or value" aria-label="Search fields and values" autocomplete="off" spellcheck="false">
+    <kbd>Ctrl K</kbd>
+  </div>
+
+  <div class="topbar-actions">
+    <span class="save-state" id="save-state" aria-live="polite" title="Autosave state">
+      <span class="save-dot" aria-hidden="true"></span><span id="save-text">Ready</span>
+    </span>
+    <button class="btn btn-quiet" id="btn-restore" type="button" title="Restore from a JSON backup">
+      <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg><span class="btn-label">Restore</span>
+    </button>
+    <button class="btn btn-primary" id="btn-export" type="button">
+      <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg><span>Export</span>
+    </button>
+    <button class="icon-btn" id="btn-theme" type="button" aria-label="Appearance and colours" title="Appearance and colours">
+      <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
+    </button>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside class="rail" aria-label="Record sections">
+    <p class="rail-title">Contents</p>
+    <ol class="rail-nav" id="rail-nav"></ol>
+    <div class="rail-foot">
+      <span class="local-badge"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Stored on this computer</span>
+      <dl class="rail-meta">
+        <div><dt>Storage</dt><dd id="meta-storage">Connecting…</dd></div>
+        <div><dt>Last saved</dt><dd id="meta-saved">—</dd></div>
+      </dl>
+      <button class="link-btn" id="btn-about" type="button">How your data is kept</button>
+    </div>
+  </aside>
+
+  <main class="document" id="document">
+    <header class="record-head">
+      <div class="record-head-main">
+        <p class="eyebrow">Personal record <span class="record-sep">/</span> <span id="record-id">local</span></p>
+        <h1 id="record-title">Untitled record</h1>
+        <p class="record-note">Copy a field, or export the whole record as a document.</p>
+        <div class="record-head-actions">
+          <button class="btn btn-quiet" id="btn-copy-all" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> Copy everything
+          </button>
+          <button class="btn btn-quiet" id="btn-load-sample" type="button" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Load an example
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="filter-bar" id="filter-bar" hidden>
+      <span id="filter-text"></span>
+      <button class="link-btn" id="btn-clear-filter" type="button">Clear</button>
+    </div>
+
+    <div id="sections"></div>
+
+    <footer class="record-foot">
+      <p>Saved in this browser as you type. Clearing browser data erases it — keep a JSON backup somewhere safe.</p>
+      <p class="record-foot-actions">
+        <button class="link-btn" type="button" data-action="backup-json">Download backup</button>
+        <span aria-hidden="true">·</span>
+        <button class="link-btn" type="button" data-action="open-about">Storage &amp; privacy</button>
+      </p>
+    </footer>
+  </main>
+</div>
+
+<div class="print-root" id="print-root" aria-hidden="true"></div>
+
+<div class="modal" id="modal-export" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="export-title">
+    <header class="modal-head">
+      <div>
+        <p class="eyebrow">Documents</p>
+        <h2 id="export-title">Export this record</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <fieldset class="field-group">
+        <legend>Template</legend>
+        <div class="template-list" id="template-list"></div>
+      </fieldset>
+      <div class="export-options">
+        <label class="control">
+          <span>Headings</span>
+          <select id="export-lang">
+            <option value="en">English</option>
+            <option value="bn">বাংলা</option>
+          </select>
+        </label>
+        <label class="control control-check">
+          <input type="checkbox" id="export-photo" checked>
+          <span>Include photograph</span>
+        </label>
+      </div>
+      <p class="export-filename" id="export-file">—</p>
+      <p class="export-hint" id="export-hint">PDF opens your browser’s print dialog — choose <em>Save as PDF</em>, and switch off <em>Headers and footers</em> for a clean sheet. DOCX and TXT download straight away; TXT and JSON always contain the whole record.</p>
+    </div>
+    <footer class="modal-foot">
+      <div class="format-row">
+        <button class="btn" type="button" data-format="docx">Word .docx</button>
+        <button class="btn" type="button" data-format="txt">Text .txt</button>
+        <button class="btn btn-quiet" type="button" data-format="json">Backup .json</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" data-format="print">
+          <svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg> PDF / Print
+        </button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="modal-crop" hidden>
+  <div class="modal-panel modal-panel--wide" role="dialog" aria-modal="true" aria-labelledby="crop-title">
+    <header class="modal-head">
+      <div>
+        <p class="eyebrow" id="crop-eyebrow">Image</p>
+        <h2 id="crop-title">Frame the photograph</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+    <div class="crop-body">
+      <div class="crop-stage" id="crop-stage">
+        <canvas id="crop-canvas" aria-label="Crop preview"></canvas>
+        <p class="crop-help">Drag to reposition · scroll to zoom</p>
+      </div>
+      <aside class="crop-controls" id="crop-controls" aria-label="Crop options"></aside>
+    </div>
+    <footer class="modal-foot">
+      <p class="crop-meta" id="crop-meta"></p>
+      <div class="modal-actions">
+        <button class="btn btn-quiet" type="button" data-close>Cancel</button>
+        <button class="btn btn-primary" type="button" id="crop-apply">Use this image</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="modal-about" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <header class="modal-head">
+      <div>
+        <p class="eyebrow">Privacy</p>
+        <h2 id="about-title">How your data is kept</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+    <div class="modal-body prose">
+      <p><strong>Everything stays on this computer.</strong> There is no server, no account and no sync. The page reads and writes only its own local browser storage.</p>
+      <ul>
+        <li><strong>Working copy:</strong> saved in this browser automatically, in <span id="about-storage">local storage</span>.</li>
+        <li><strong>Permanent copy:</strong> use <em>Export → Backup .json</em>. That file restores the record on any computer with <em>Restore</em>.</li>
+        <li><strong>Documents:</strong> PDF, Word and text files are generated in the page and downloaded to your Downloads folder.</li>
+      </ul>
+      <p class="callout">Clearing this site’s browser data will delete the working copy. A JSON backup is the only copy that survives that.</p>
+      <details>
+        <summary>Why PDF opens a print dialog</summary>
+        <p>Documents are printed through the browser so Bangla is shaped and rendered by your system’s own font engine. A JavaScript PDF writer would break conjuncts and vowel signs in Bangla text. In the dialog, pick <em>Save as PDF</em> and your document keeps its layout.</p>
+      </details>
+      <details>
+        <summary>Where the print margins come from</summary>
+        <p>The document is set for A4 with 16&nbsp;mm margins. If your printer dialog has “Margins”, keep the default or choose “Default”. Background colours are off by design — the layout uses rules and type instead.</p>
+      </details>
+      <h3>Danger zone</h3>
+      <p>Removing this browser’s copy cannot be undone. Download a backup first.</p>
+      <button class="btn btn-danger" type="button" id="btn-reset">Clear this browser’s copy</button>
+    </div>
+    <footer class="modal-foot">
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" data-close>Close</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="modal-appearance" hidden>
+  <div class="modal-panel modal-panel--appearance" role="dialog" aria-modal="true" aria-labelledby="appearance-title">
+    <header class="modal-head">
+      <div>
+        <p class="eyebrow">Appearance</p>
+        <h2 id="appearance-title">Colours &amp; type</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <fieldset class="field-group">
+        <legend>Preset</legend>
+        <div class="theme-presets" id="theme-presets"></div>
+      </fieldset>
+
+      <div class="theme-block">
+        <p class="theme-block-title">Custom colours</p>
+        <div class="theme-colors">
+          <label class="theme-color-field">
+            <span>Background</span>
+            <span class="theme-color-row">
+              <input class="theme-color" type="color" id="theme-bg" aria-label="Background colour">
+              <input class="theme-hex" type="text" id="theme-bg-hex" maxlength="7" spellcheck="false" aria-label="Background hex value">
+            </span>
+          </label>
+          <label class="theme-color-field">
+            <span>Page</span>
+            <span class="theme-color-row">
+              <input class="theme-color" type="color" id="theme-sheet" aria-label="Page colour">
+              <input class="theme-hex" type="text" id="theme-sheet-hex" maxlength="7" spellcheck="false" aria-label="Page hex value">
+            </span>
+          </label>
+          <label class="theme-color-field">
+            <span>Text</span>
+            <span class="theme-color-row">
+              <input class="theme-color" type="color" id="theme-ink" aria-label="Text colour">
+              <input class="theme-hex" type="text" id="theme-ink-hex" maxlength="7" spellcheck="false" aria-label="Text hex value">
+            </span>
+          </label>
+          <label class="theme-color-field">
+            <span>Accent</span>
+            <span class="theme-color-row">
+              <input class="theme-color" type="color" id="theme-accent" aria-label="Accent colour">
+              <input class="theme-hex" type="text" id="theme-accent-hex" maxlength="7" spellcheck="false" aria-label="Accent hex value">
+            </span>
+          </label>
+        </div>
+        <p class="theme-hint">Background is the desk; Page is the sheet. Rules, muted text and accents are derived from these four.</p>
+      </div>
+
+      <div class="theme-block theme-block--type">
+        <p class="theme-block-title">Headings</p>
+        <div class="segmented" id="theme-headings" role="group" aria-label="Heading typeface">
+          <button type="button" data-headings="serif" aria-pressed="true">Editorial</button>
+          <button type="button" data-headings="sans" aria-pressed="false">Plain</button>
+        </div>
+        <p class="theme-hint">Serif section titles, or the body face.</p>
+      </div>
+
+      <div class="theme-block">
+        <p class="theme-block-title">Specimen</p>
+        <div class="theme-preview" aria-hidden="true">
+          <div class="theme-preview-sheet">
+            <p class="theme-preview-kicker">Section 04</p>
+            <p class="theme-preview-title">Education</p>
+            <p class="theme-preview-row"><span>Institution</span><b>University of Dhaka</b></p>
+            <p class="theme-preview-row"><span>Passing year</span><b>2020</b></p>
+            <p class="theme-preview-actions">
+              <span class="theme-preview-btn">Save</span>
+              <span class="theme-preview-link">Copy</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="theme-contrast" id="theme-contrast" aria-live="polite"></p>
+      <button class="btn btn-quiet theme-fix" type="button" id="theme-fix" hidden>Use a readable text colour</button>
+      <p class="theme-note">Screen only. Exported documents stay black on white.</p>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn btn-quiet" type="button" id="theme-reset">Reset to Paper</button>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" data-close>Done</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="modal-confirm" hidden>
+  <div class="modal-panel modal-panel--small" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <header class="modal-head">
+      <div>
+        <p class="eyebrow" id="confirm-eyebrow">Please confirm</p>
+        <h2 id="confirm-title">Are you sure?</h2>
+      </div>
+    </header>
+    <div class="modal-body prose">
+      <p id="confirm-text"></p>
+    </div>
+    <footer class="modal-foot">
+      <div class="modal-actions">
+        <button class="btn btn-quiet" type="button" id="confirm-cancel">Cancel</button>
+        <button class="btn btn-primary" type="button" id="confirm-ok">Continue</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+<input type="file" id="file-import" accept=".json,application/json" hidden>
+<input type="file" id="file-photo" accept="image/*" hidden>
+<input type="file" id="file-signature" accept="image/*" hidden>
+
+<noscript>
+  <p class="noscript">This editor needs JavaScript. Everything runs locally in the page — no data is sent anywhere.</p>
+</noscript>
+
+<script src="assets/js/util.js"></script>
+<script src="assets/js/schema.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/images.js"></script>
+<script src="assets/js/docs.js"></script>
+<script src="assets/js/docx.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

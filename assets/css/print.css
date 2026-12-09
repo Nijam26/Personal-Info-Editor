@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Personal Info Editor — printed documents
+   Shared by the browser print dialog (PDF) and the on-screen print preview.
+   A4, hairline rules, serif body. No background fills: printers and PDF
+   writers treat them inconsistently, and the layout does not need them.
+   ========================================================================== */
+
+.print-root { display: none; }
+
+@page {
+  size: A4;
+  margin: 16mm 16mm 18mm;
+}
+
+.doc {
+  --doc-ink: #141713;
+  --doc-soft: #4d544c;
+  --doc-rule: #cfc9ba;
+  font-family: Georgia, "Iowan Old Style", "Nirmala UI", "Noto Sans Bengali", "SolaimanLipi", serif;
+  color: var(--doc-ink);
+  font-size: 10.4pt;
+  line-height: 1.5;
+  max-width: 178mm;
+  margin: 0 auto;
+}
+
+.doc * { box-sizing: border-box; }
+
+.doc-head {
+  position: relative;
+  padding-bottom: 7mm;
+  border-bottom: 1.4pt solid var(--doc-ink);
+  margin-bottom: 2mm;
+}
+.doc-head::after { content: ""; display: block; clear: both; }
+.doc-kicker {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 7.6pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--doc-soft);
+  margin: 0 0 2mm;
+}
+.doc h1 {
+  font-size: 24pt;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+  margin: 0 0 1.5mm;
+  padding-right: 0;
+}
+.doc-name-bn {
+  font-size: 12.5pt;
+  color: var(--doc-soft);
+  margin: 0 0 2mm;
+  font-family: "Nirmala UI", "Noto Sans Bengali", "SolaimanLipi", sans-serif;
+}
+.doc-contact {
+  font-size: 9pt;
+  color: var(--doc-soft);
+  margin: 0;
+  line-height: 1.6;
+  max-width: 112mm;
+}
+.doc-contact span + span::before { content: "  ·  "; color: #9a9a8c; }
+
+.doc-photo {
+  float: right;
+  width: 30mm;
+  margin: 0 0 4mm 8mm;
+  border: 0.6pt solid var(--doc-rule);
+  padding: 1.4mm;
+  background: #fff;
+}
+.doc-photo img { display: block; width: 100%; height: auto; max-height: 38mm; object-fit: cover; }
+.doc-photo figcaption {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 6.4pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b9086;
+  text-align: center;
+  padding-top: 1.2mm;
+}
+
+.doc-section { margin-top: 6.5mm; break-inside: auto; }
+.doc-section h2 {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 8.4pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--doc-ink);
+  margin: 0 0 2mm;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.5pt solid var(--doc-rule);
+  break-after: avoid;
+}
+.doc-section h2 .count { float: right; font-weight: 400; color: #9a9a8c; letter-spacing: 0.08em; }
+
+.doc table { width: 100%; border-collapse: collapse; }
+.doc caption { text-align: left; }
+
+.doc .kv td {
+  padding: 1.7mm 0;
+  vertical-align: top;
+  border-bottom: 0.4pt solid #e4dfd2;
+  font-size: 10pt;
+  line-height: 1.45;
+}
+.doc .kv tr:last-child td { border-bottom: 0; }
+.doc .kv td.k {
+  width: 34%;
+  padding-right: 5mm;
+  color: var(--doc-soft);
+  font-size: 8.8pt;
+  letter-spacing: 0.02em;
+}
+.doc .kv td.v { width: 66%; overflow-wrap: anywhere; }
+.doc .kv td.v.bn, .doc [lang="bn"] { font-family: "Nirmala UI", "Noto Sans Bengali", "SolaimanLipi", sans-serif; }
+.doc .kv td.v.prewrap { white-space: pre-wrap; }
+
+.doc table.grid { margin-top: 1mm; }
+.doc table.grid th {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 7.4pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--doc-soft);
+  font-weight: 600;
+  padding: 1.4mm 2mm;
+  border-bottom: 0.8pt solid var(--doc-rule);
+  white-space: nowrap;
+}
+.doc table.grid td {
+  padding: 1.6mm 2mm;
+  border-bottom: 0.4pt solid #e4dfd2;
+  vertical-align: top;
+  font-size: 9.4pt;
+}
+.doc table.grid tr { break-inside: avoid; }
+
+.doc p.doc-para {
+  margin: 0 0 2mm;
+  font-size: 9.8pt;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  max-width: 165mm;
+}
+
+.doc .job { break-inside: avoid; padding: 1.5mm 0 2.5mm; }
+.doc .job + .job { border-top: 0.4pt solid #e4dfd2; }
+.doc .job-head { display: flex; justify-content: space-between; gap: 6mm; align-items: baseline; }
+.doc .job-title { font-size: 11pt; font-weight: 700; margin: 0; }
+.doc .job-when {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 7.8pt;
+  color: var(--doc-soft);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.doc .job-org { font-size: 9.4pt; font-style: italic; color: var(--doc-soft); margin: 0.4mm 0 1mm; }
+.doc .job p { margin: 0; font-size: 9.4pt; color: var(--doc-soft); white-space: pre-wrap; }
+
+.doc .entry-list { display: flex; flex-wrap: wrap; gap: 0; }
+.doc .doc-sign {
+  display: flex;
+  justify-content: space-between;
+  gap: 20mm;
+  margin-top: 14mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.doc .sig {
+  flex: 1;
+  max-width: 62mm;
+  border-top: 0.7pt solid var(--doc-ink);
+  padding-top: 1.4mm;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 7.4pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--doc-soft);
+  text-align: center;
+}
+.doc .sig img { display: block; max-height: 14mm; max-width: 46mm; margin: -13mm auto 1mm; }
+.doc .doc-note {
+  margin-top: 8mm;
+  padding-top: 2mm;
+  border-top: 0.4pt solid var(--doc-rule);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 6.8pt;
+  letter-spacing: 0.04em;
+  color: #8b9086;
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+}
+.doc--sheet .doc-section { margin-top: 5mm; }
+.doc--sheet .doc-head { padding-bottom: 5mm; }
+
+@media print {
+  html, body { background: #fff !important; }
+  body > *:not(.print-root) { display: none !important; }
+  .print-root { display: block !important; }
+  .doc { max-width: none; margin: 0; }
+  .doc a { color: inherit; text-decoration: none; }
+  .doc-photo { border: 0.6pt solid #bbb; }
+  .doc-section { break-inside: auto; }
+  h1, h2, .job-head { break-after: avoid; }
+  .doc .kv tr { break-inside: avoid; }
+}
+
+/* Screen rendering of the print payload is not used, but keeps the rules
+   testable in a browser preview without the print dialog. */
+@media screen {
+  .print-root.is-preview {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    overflow: auto;
+    background: #ddd8cb;
+    padding: 16mm;
+  }
+  .print-root.is-preview .doc {
+    background: #fff;
+    width: 210mm;
+    max-width: none;
+    min-height: 297mm;
+    padding: 16mm;
+    box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.5);
+  }
+}
